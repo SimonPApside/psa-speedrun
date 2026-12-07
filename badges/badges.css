@@ -22,6 +22,10 @@
     background: linear-gradient(135deg, var(--surface-start), var(--surface-end));
 }
 
+#bikeEstimateAmount {
+    color: transparent;
+}
+
 .activity-badge--bike {
     --surface-start: #f0fdf4;
     --surface-end: #dcfce7;

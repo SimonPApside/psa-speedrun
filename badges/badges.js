@@ -19,6 +19,9 @@ const ACTIVITY_BADGES = {
     }
 };
 
+const BIKE_EUROS_PER_WORKDAY = 5;
+const MAXIMUM_AMOUNT_BIKE_BONUS = 600;
+
 async function initializeActivityBadges(configData, notify) {
     try {
         const response = await fetch(chrome.runtime.getURL('badges/badges.html'));
@@ -139,4 +142,24 @@ function updateActivityBadgeCounter(badge, trackedValues, periodEndDateStr, dail
 function updateActivityBadgeDisplay(prefix, count) {
     const element = document.getElementById(`${prefix}Count`);
     if (element) element.textContent = count;
+    if (prefix === 'bike') refreshBikeEstimateDisplay(count);
+}
+
+function refreshBikeEstimateDisplay(count) {
+    renderBikeEstimate(count);
+}
+
+function calculateBikeEstimate(count) {
+    const total = Number(count) * BIKE_EUROS_PER_WORKDAY;
+    return total > MAXIMUM_AMOUNT_BIKE_BONUS ? MAXIMUM_AMOUNT_BIKE_BONUS : total;
+}
+
+function renderBikeEstimate(count) {
+    const amountElement = document.getElementById('bikeEstimateAmount');
+    if (!amountElement) return;
+
+    amountElement.textContent = new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR'
+    }).format(calculateBikeEstimate(count));
 }
