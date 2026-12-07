@@ -22,6 +22,10 @@
     background: linear-gradient(135deg, var(--surface-start), var(--surface-end));
 }
 
+#bikeEstimateAmount {
+    color: transparent;
+}
+
 .activity-badge--bike {
     --surface-start: #f0fdf4;
     --surface-end: #dcfce7;
@@ -61,31 +65,8 @@
     grid-column: 2;
     grid-row: 2;
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
     gap: 4px;
-}
-
-.activity-badge__estimate {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 4px;
-    min-width: 0;
-    color: var(--accent);
-    font-size: 0.68rem;
-}
-
-.activity-badge__estimate strong {
-    color: transparent;
-    font-size: 0.8rem;
-    -webkit-user-select: text;
-    user-select: text;
-}
-
-.activity-badge__estimate strong::selection {
-    color: #fff;
-    background: #166534;
 }
 
 .activity-badge__number {

@@ -20,6 +20,7 @@ const ACTIVITY_BADGES = {
 };
 
 const BIKE_EUROS_PER_WORKDAY = 5;
+const MAXIMUM_AMOUNT_BIKE_BONUS = 600;
 
 async function initializeActivityBadges(configData, notify) {
     try {
@@ -149,7 +150,8 @@ function refreshBikeEstimateDisplay(count) {
 }
 
 function calculateBikeEstimate(count) {
-    return Number(count) * BIKE_EUROS_PER_WORKDAY;
+    const total = Number(count) * BIKE_EUROS_PER_WORKDAY;
+    return total > MAXIMUM_AMOUNT_BIKE_BONUS ? MAXIMUM_AMOUNT_BIKE_BONUS : total;
 }
 
 function renderBikeEstimate(count) {
