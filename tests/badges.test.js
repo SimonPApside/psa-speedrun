@@ -7,6 +7,9 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const badgesScript = fs.readFileSync(path.join(__dirname, '..', 'badges', 'badges.js'), 'utf8');
+const badgesHtml = fs.readFileSync(path.join(__dirname, '..', 'badges', 'badges.html'), 'utf8');
+const badgesCss = fs.readFileSync(path.join(__dirname, '..', 'badges', 'badges.css'), 'utf8');
+const popupHtml = fs.readFileSync(path.join(__dirname, '..', 'popup.html'), 'utf8');
 
 function createRuntime(initialStorage = {}) {
     const elements = new Map();
@@ -29,13 +32,8 @@ function createRuntime(initialStorage = {}) {
             getElementById(id) {
                 if (!elements.has(id)) {
                     elements.set(id, {
-                        checked: false,
                         hidden: false,
-                        listeners: {},
                         textContent: '',
-                        addEventListener(event, listener) {
-                            this.listeners[event] = listener;
-                        }
                     });
                 }
                 return elements.get(id);
@@ -51,56 +49,25 @@ test('bike estimate applies five euros per saved bike workday', () => {
     const { context } = createRuntime();
 
     assert.deepEqual(
-        JSON.parse(JSON.stringify(context.calculateBikeEstimate(2.5, []))),
-        { amount: 12.5, oneSidedDateCount: 0 }
+        context.calculateBikeEstimate(2.5),
+        12.5
     );
 });
 
-test('one-sided warnings count dates independently of the aggregate counter', () => {
-    const { context } = createRuntime();
-    const result = JSON.parse(JSON.stringify(context.calculateBikeEstimate(2, [
-        '2026-12-01_AM',
-        '2026-12-01_PM',
-        '2026-12-02_AM',
-        '2026-12-03_PM'
-    ])));
-
-    assert.deepEqual(result, { amount: 10, oneSidedDateCount: 2 });
-});
-
-test('estimate and warning stay hidden until opted in', () => {
-    const { context, elements } = createRuntime();
-
-    context.renderBikeEstimate(1, ['2026-12-01_AM'], false);
-
-    assert.equal(elements.get('bikeEstimate').hidden, true);
-    assert.equal(elements.get('bikeEstimateWarning').hidden, true);
-
-    context.renderBikeEstimate(1, ['2026-12-01_AM'], true);
-
-    assert.equal(elements.get('bikeEstimate').hidden, false);
-    assert.match(elements.get('bikeEstimateAmount').textContent, /€/);
-    assert.equal(elements.get('bikeEstimateWarning').hidden, false);
-    assert.match(elements.get('bikeEstimateWarning').textContent, /2,50 €/);
-});
-
-test('the estimate preference is stored in sync and does not change the counter', () => {
-    const { context, elements, storage } = createRuntime({
-        bicycleCount: 2,
-        creditedGreenDates: ['2026-12-01_AM', '2026-12-01_PM']
-    });
+test('estimate is rendered beside the counter without changing its saved count', () => {
+    const { context, elements, storage } = createRuntime({ bicycleCount: 2 });
 
     context.refreshBikeEstimateDisplay(2);
-    assert.equal(elements.get('bikeEstimate').hidden, true);
-
-    context.setupBikeEstimateToggle();
-    const toggle = elements.get('showBikeEstimate');
-    assert.equal(toggle.checked, false);
-
-    toggle.checked = true;
-    toggle.listeners.change();
-
-    assert.equal(storage.showBikeEstimate, true);
-    assert.equal(elements.get('bikeEstimate').hidden, false);
+    assert.equal(elements.get('bikeEstimateAmount').textContent, '10,00 €');
     assert.equal(storage.bicycleCount, 2);
+    assert.match(badgesHtml, /id="bikeCount"[\s\S]*?id="bikeEstimateAmount"/);
+    assert.doesNotMatch(badgesHtml, /id="bikeEstimate"[^>]*hidden/);
+    assert.doesNotMatch(popupHtml, /Afficher l’estimation vélo/);
+});
+
+test('estimate amount remains selectable and has a contrasting selection style', () => {
+    assert.match(badgesCss, /\.activity-badge__estimate strong\s*\{[^}]*color:\s*transparent/);
+    assert.match(badgesCss, /\.activity-badge__estimate strong\s*\{[^}]*user-select:\s*text/);
+    assert.match(badgesCss, /\.activity-badge__estimate strong::selection\s*\{[^}]*color:\s*#fff[^}]*background:\s*#166534/);
+    assert.doesNotMatch(badgesCss, /\.activity-badge__estimate strong\s*\{[^}]*user-select:\s*none/);
 });

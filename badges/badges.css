@@ -67,8 +67,7 @@
 }
 
 .activity-badge__estimate {
-    display: flex;
-    flex-basis: 100%;
+    display: inline-flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 4px;
@@ -77,20 +76,16 @@
     font-size: 0.68rem;
 }
 
-.activity-badge__estimate[hidden],
-.activity-badge__estimate-warning[hidden] {
-    display: none;
-}
-
 .activity-badge__estimate strong {
+    color: transparent;
     font-size: 0.8rem;
+    -webkit-user-select: text;
+    user-select: text;
 }
 
-.activity-badge__estimate-warning {
-    flex-basis: 100%;
-    color: #92400e;
-    font-size: 0.62rem;
-    font-weight: 600;
+.activity-badge__estimate strong::selection {
+    color: #fff;
+    background: #166534;
 }
 
 .activity-badge__number {

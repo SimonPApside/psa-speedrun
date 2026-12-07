@@ -46,29 +46,11 @@ async function initializeActivityBadges(configData, notify) {
         setupActivityBadgeControls(badge, notify);
     }
 
-    setupBikeEstimateToggle();
-
     return (periodEndDate, dailyTransportValues) => {
         for (const [name, badge] of Object.entries(ACTIVITY_BADGES)) {
             updateActivityBadgeCounter(badge, trackedValues[name], periodEndDate, dailyTransportValues);
         }
     };
-}
-
-function setupBikeEstimateToggle() {
-    const toggle = document.getElementById('showBikeEstimate');
-    if (!toggle) return;
-
-    chrome.storage.sync.get({ showBikeEstimate: false }, items => {
-        toggle.checked = items.showBikeEstimate;
-    });
-
-    toggle.addEventListener('change', () => {
-        chrome.storage.sync.set({ showBikeEstimate: toggle.checked }, () => {
-            const count = Number(document.getElementById('bikeCount')?.textContent || 0);
-            refreshBikeEstimateDisplay(count);
-        });
-    });
 }
 
 function setupActivityBadgeControls(badge, notify) {
@@ -163,53 +145,19 @@ function updateActivityBadgeDisplay(prefix, count) {
 }
 
 function refreshBikeEstimateDisplay(count) {
-    chrome.storage.sync.get({
-        creditedGreenDates: [],
-        showBikeEstimate: false
-    }, items => {
-        renderBikeEstimate(count, items.creditedGreenDates, items.showBikeEstimate);
-    });
+    renderBikeEstimate(count);
 }
 
-function calculateBikeEstimate(count, creditedDates) {
-    const sessionsByDate = new Map();
-
-    for (const entry of creditedDates) {
-        const match = /^(\d{4}-\d{2}-\d{2})_(AM|PM)$/.exec(entry);
-        if (!match) continue;
-
-        if (!sessionsByDate.has(match[1])) sessionsByDate.set(match[1], new Set());
-        sessionsByDate.get(match[1]).add(match[2]);
-    }
-
-    const oneSidedDateCount = Array.from(sessionsByDate.values())
-        .filter(sessions => sessions.size === 1).length;
-
-    return {
-        amount: Number(count) * BIKE_EUROS_PER_WORKDAY,
-        oneSidedDateCount
-    };
+function calculateBikeEstimate(count) {
+    return Number(count) * BIKE_EUROS_PER_WORKDAY;
 }
 
-function renderBikeEstimate(count, creditedDates, visible) {
-    const estimateElement = document.getElementById('bikeEstimate');
+function renderBikeEstimate(count) {
     const amountElement = document.getElementById('bikeEstimateAmount');
-    const warningElement = document.getElementById('bikeEstimateWarning');
-    if (!estimateElement || !amountElement || !warningElement) return;
+    if (!amountElement) return;
 
-    estimateElement.hidden = !visible;
-    warningElement.hidden = true;
-    if (!visible) return;
-
-    const { amount, oneSidedDateCount } = calculateBikeEstimate(count, creditedDates);
     amountElement.textContent = new Intl.NumberFormat('fr-FR', {
         style: 'currency',
         currency: 'EUR'
-    }).format(amount);
-
-    warningElement.hidden = oneSidedDateCount === 0;
-    if (oneSidedDateCount > 0) {
-        const dateLabel = oneSidedDateCount === 1 ? 'date à une seule entrée vélo' : 'dates à une seule entrée vélo';
-        warningElement.textContent = `⚠ ${oneSidedDateCount} ${dateLabel} : 2,50 € par date.`;
-    }
+    }).format(calculateBikeEstimate(count));
 }
