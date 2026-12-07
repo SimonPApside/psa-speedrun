@@ -243,6 +243,14 @@
             color: var(--text-muted);
         }
 
+        .bike-estimate-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0 12px;
+            cursor: pointer;
+        }
+
         input[type="number"],
         input[type="text"] {
             padding: 8px;
@@ -885,6 +893,10 @@
                         </div>
                     </div>
 
+                    <label class="bike-estimate-toggle" for="showBikeEstimate">
+                        <input type="checkbox" id="showBikeEstimate">
+                        Afficher l’estimation vélo (non garantie)
+                    </label>
 
                     <div class="section-title">Planning Hebdomadaire</div>
                     <div class="weekday-grid">

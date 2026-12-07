@@ -61,8 +61,36 @@
     grid-column: 2;
     grid-row: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 4px;
+}
+
+.activity-badge__estimate {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 4px;
+    min-width: 0;
+    color: var(--accent);
+    font-size: 0.68rem;
+}
+
+.activity-badge__estimate[hidden],
+.activity-badge__estimate-warning[hidden] {
+    display: none;
+}
+
+.activity-badge__estimate strong {
+    font-size: 0.8rem;
+}
+
+.activity-badge__estimate-warning {
+    flex-basis: 100%;
+    color: #92400e;
+    font-size: 0.62rem;
+    font-weight: 600;
 }
 
 .activity-badge__number {
