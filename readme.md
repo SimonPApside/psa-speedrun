@@ -13,6 +13,10 @@ Pour activer cette extension dans Google Chrome, suivez les étapes suivantes :
 4. **Charger l'extension** : Cliquez sur **Charger l'extension non empaquetée** et sélectionnez le dossier du projet décompressé.
    ![Chargement](docs/load_extension.jpg)
 
+## Mise à jour 
+
+[Guide de mise à jour](docs/upgrade-guide.md)
+
 ## Versions
 
 - [Changelog](CHANGELOG.md)

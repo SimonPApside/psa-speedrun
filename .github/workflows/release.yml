@@ -63,7 +63,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          zip -r "psa-speedrun-v${VERSION}.zip" . \
+          zip -r "psa-speedrun.zip" . \
             -x ".git/*" \
             -x "node_modules/*" \
             -x "*.zip"
