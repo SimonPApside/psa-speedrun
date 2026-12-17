@@ -3,6 +3,16 @@
 All notable changes to the PSA Speedrun extension will be documented in this file.
 Toutes les modifications notables apportées à l'extension PSA Speedrun seront documentées dans ce fichier.
 
+## [1.4.3] - 2026-12-17
+
+### Fixed / Corrections
+
+- Manifest match for content scripts (#30)
+
+### Other / Autres
+
+- doc: Documentation pour mettre à jour l'extension (#29)
+
 ## [1.4.2] - 2026-12-07
 
 ### Other / Autres
@@ -185,6 +195,7 @@ Toutes les modifications notables apportées à l'extension PSA Speedrun seront 
 - **Multi-profile support**: Switch between different project configurations easily.
   - *Support multi-profils : basculement facile entre différentes configurations de projet.*
 
+[1.4.3]: https://github.com/SimonPApside/psa-speedrun/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/SimonPApside/psa-speedrun/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/SimonPApside/psa-speedrun/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/SimonPApside/psa-speedrun/compare/v1.3.0...v1.4.0
