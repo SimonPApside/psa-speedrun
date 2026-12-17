@@ -38,7 +38,7 @@
   "content_scripts": [
     {
       "matches": [
-        "https://psa-fs.ent.cgi.com/psc/fsprda/EMPLOYEE/ERP/c/*"
+        "https://psa-fs.ent.cgi.com/psc/fsprda/EMPLOYEE/ERP/c/NUI_FRAMEWORK.PT_AGSTARTPAGE_NUI.GBL?*scname=ADMN_UC_SELF_SERVICE_TIME*"
       ],
       "js": [
         "content/constants.js",
