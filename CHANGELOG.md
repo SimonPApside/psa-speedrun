@@ -12,8 +12,6 @@ Toutes les modifications notables apportées à l'extension PSA Speedrun seront 
 
 ### Other / Autres
 
-- Remove version 1.4.3 details from CHANGELOG
-- Downgrade version from 1.4.3 to 1.4.2
 - doc: Documentation pour mettre à jour l'extension (#29)
 
 ## [1.4.2] - 2026-12-07
